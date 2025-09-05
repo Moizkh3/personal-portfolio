@@ -52,7 +52,7 @@ export function Reveal({
       transition={{
         duration,
         delay,
-        ease: animationConstants.ease.easeOut
+        ease: [0, 0.55, 0.45, 1]
       }}
     >
       {children}
