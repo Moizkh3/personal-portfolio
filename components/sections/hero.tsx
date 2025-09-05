@@ -91,9 +91,17 @@ export function Hero() {
                   <Button
                     size="lg"
                     className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 px-8 py-6 text-lg font-semibold"
+                    asChild
                   >
-                    <Download className="mr-2 h-5 w-5" />
-                    Download CV
+                    <a 
+                      href="https://customer-assets.emergentagent.com/job_portfolix/artifacts/59hxlok4_Moiz%20khatri%20CV%20%28ATS%29.pdf" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center"
+                    >
+                      <Download className="mr-2 h-5 w-5" />
+                      Download CV
+                    </a>
                   </Button>
                 </MagneticButton>
                 
