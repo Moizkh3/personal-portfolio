@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import { 
   Code2, 
   Braces, 
@@ -24,6 +25,21 @@ const floatingIcons = [
 ]
 
 export function FloatingIcons() {
+  const [windowSize, setWindowSize] = useState({ width: 1200, height: 800 })
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setWindowSize({ width: window.innerWidth, height: window.innerHeight })
+      
+      const handleResize = () => {
+        setWindowSize({ width: window.innerWidth, height: window.innerHeight })
+      }
+      
+      window.addEventListener('resize', handleResize)
+      return () => window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {floatingIcons.map(({ Icon, delay, duration }, index) => (
@@ -31,14 +47,14 @@ export function FloatingIcons() {
           key={index}
           className="absolute text-primary/20"
           initial={{
-            x: Math.random() * window.innerWidth,
-            y: Math.random() * window.innerHeight,
+            x: Math.random() * windowSize.width,
+            y: Math.random() * windowSize.height,
             rotate: 0,
             scale: 0.5
           }}
           animate={{
-            x: Math.random() * window.innerWidth,
-            y: Math.random() * window.innerHeight,
+            x: Math.random() * windowSize.width,
+            y: Math.random() * windowSize.height,
             rotate: 360,
             scale: [0.5, 1, 0.5]
           }}
