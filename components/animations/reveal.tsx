@@ -20,14 +20,26 @@ export function Reveal({
   className 
 }: RevealProps) {
   const variants = {
-    up: animationConstants.fadeUp,
+    up: {
+      initial: { opacity: 0, y: 30 },
+      animate: { opacity: 1, y: 0 }
+    },
     down: { 
       initial: { opacity: 0, y: -30 }, 
       animate: { opacity: 1, y: 0 } 
     },
-    left: animationConstants.slideInLeft,
-    right: animationConstants.slideInRight,
-    scale: animationConstants.scaleIn
+    left: {
+      initial: { opacity: 0, x: -50 },
+      animate: { opacity: 1, x: 0 }
+    },
+    right: {
+      initial: { opacity: 0, x: 50 },
+      animate: { opacity: 1, x: 0 }
+    },
+    scale: {
+      initial: { opacity: 0, scale: 0.8 },
+      animate: { opacity: 1, scale: 1 }
+    }
   }
 
   return (
