@@ -16,7 +16,7 @@ export function Reveal({
   children, 
   direction = 'up', 
   delay = 0, 
-  duration = animationConstants.duration.normal,
+  duration = 0.5,
   className 
 }: RevealProps) {
   const variants = {
