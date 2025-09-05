@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion'
 import { ReactNode } from 'react'
-import { animationConstants } from '@/lib/utils'
 
 interface RevealProps {
   children: ReactNode
