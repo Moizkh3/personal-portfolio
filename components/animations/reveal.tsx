@@ -68,7 +68,7 @@ interface StaggerContainerProps {
 
 export function StaggerContainer({ 
   children, 
-  staggerDelay = animationConstants.stagger.children,
+  staggerDelay = 0.1,
   className 
 }: StaggerContainerProps) {
   return (
