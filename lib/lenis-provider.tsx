@@ -1,6 +1,6 @@
 'use client'
 
-import { ReactNode, useEffect } from 'react'
+import { ReactNode, useEffect, useRef } from 'react'
 import Lenis from '@studio-freight/lenis'
 
 interface LenisProviderProps {
@@ -8,9 +8,11 @@ interface LenisProviderProps {
 }
 
 export function LenisProvider({ children }: LenisProviderProps) {
+  const lenisRef = useRef<Lenis | null>(null)
+
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.5,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       direction: 'vertical',
       gestureDirection: 'vertical',
@@ -19,17 +21,27 @@ export function LenisProvider({ children }: LenisProviderProps) {
       smoothTouch: false,
       touchMultiplier: 2,
       infinite: false,
+      wrapper: window,
+      content: document.documentElement,
     })
+
+    lenisRef.current = lenis
 
     function raf(time: number) {
       lenis.raf(time)
       requestAnimationFrame(raf)
     }
 
-    requestAnimationFrame(raf)
+    const rafId = requestAnimationFrame(raf)
+
+    // Integration with framer-motion
+    lenis.on('scroll', ({ scroll, limit, velocity, direction, progress }) => {
+      // You can add custom scroll events here if needed
+    })
 
     return () => {
       lenis.destroy()
+      cancelAnimationFrame(rafId)
     }
   }, [])
 
